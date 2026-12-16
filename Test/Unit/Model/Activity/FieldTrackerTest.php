@@ -143,6 +143,16 @@ class FieldTrackerTest extends TestCase
         $this->assertTrue($result);
     }
 
+    public function testValidateValueReturnsTrueWhenOrigDataIsObject(): void
+    {
+        $model = new DataObject(['dynamic_options' => null]);
+        $model->setOrigData(['dynamic_options' => new stdClass()]);
+
+        $result = $this->fieldTracker->validateValue($model, 'dynamic_options', null, []);
+
+        $this->assertTrue($result);
+    }
+
     public function testValidateValueReturnsFalseForStringNotInSkipFields(): void
     {
         $model = new DataObject(['sku' => 'TEST-SKU']);
@@ -199,6 +209,20 @@ class FieldTrackerTest extends TestCase
         $this->assertArrayHasKey('name', $result);
         $this->assertSame('Old Name', $result['name']['old_value']);
         $this->assertSame('New Name', $result['name']['new_value']);
+    }
+
+    public function testGetEditDataSkipsFieldWhoseOrigDataIsObject(): void
+    {
+        $this->config->method('getGlobalSkipEditFields')->willReturn([]);
+        $this->activityConfig->method('isWildCardModel')->willReturn(false);
+
+        $model = new DataObject(['name' => 'New Name', 'dynamic_options' => '']);
+        $model->setOrigData(['name' => 'Old Name', 'dynamic_options' => new stdClass()]);
+
+        $result = $this->fieldTracker->getEditData($model, []);
+
+        $this->assertArrayNotHasKey('dynamic_options', $result);
+        $this->assertArrayHasKey('name', $result);
     }
 
     public function testGetEditDataIgnoresUnchangedField(): void

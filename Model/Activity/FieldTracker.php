@@ -200,7 +200,8 @@ class FieldTracker implements FieldTrackerInterface
      */
     public function validateValue(DataObject $model, string $key, mixed $value, array $skipFields): bool
     {
-        if (is_array($value) || is_object($value) || is_array($model->getOrigData($key))
+        $origValue = $model->getOrigData($key);
+        if (is_array($value) || is_object($value) || is_array($origValue) || is_object($origValue)
             || in_array($key, $skipFields, true)) {
             return true;
         }
