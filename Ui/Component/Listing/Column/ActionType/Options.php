@@ -16,10 +16,6 @@ namespace MageOS\AdminActivityLog\Ui\Component\Listing\Column\ActionType;
 use Magento\Framework\Option\ArrayInterface;
 use MageOS\AdminActivityLog\Api\ActivityConfigInterface;
 
-/**
- * Class Options
- * @package MageOS\AdminActivityLog\Ui\Component\Listing\Column\ActionType
- */
 class Options implements ArrayInterface
 {
     public function __construct(

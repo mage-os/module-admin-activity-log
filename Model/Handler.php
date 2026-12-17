@@ -19,10 +19,6 @@ use Magento\Framework\HTTP\Header;
 use Magento\Framework\UrlInterface;
 use MageOS\AdminActivityLog\Api\FieldTrackerInterface;
 
-/**
- * Class Handler
- * @package MageOS\AdminActivityLog\Model
- */
 class Handler
 {
     /**

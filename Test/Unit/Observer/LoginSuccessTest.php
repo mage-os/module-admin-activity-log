@@ -45,9 +45,7 @@ class LoginSuccessTest extends TestCase
     {
         $this->activityConfig->method('isLoginEnabled')->willReturn(false);
 
-        $observer = $this->getMockBuilder(Observer::class)
-            ->addMethods(['getUser'])
-            ->getMock();
+        $observer = new Observer();
 
         $this->loginRepository->expects($this->never())->method('setUser');
 
@@ -60,10 +58,7 @@ class LoginSuccessTest extends TestCase
 
         $user = $this->createMock(User::class);
 
-        $observer = $this->getMockBuilder(Observer::class)
-            ->addMethods(['getUser'])
-            ->getMock();
-        $observer->method('getUser')->willReturn($user);
+        $observer = new Observer(['user' => $user]);
 
         $this->loginRepository->expects($this->once())
             ->method('setUser')

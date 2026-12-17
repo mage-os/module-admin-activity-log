@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace MageOS\AdminActivityLog\Test\Unit\Model;
 
 use MageOS\AdminActivityLog\Model\FieldChecker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class FieldCheckerTest extends TestCase
@@ -46,6 +47,7 @@ class FieldCheckerTest extends TestCase
     /**
      * @dataProvider isFieldProtectedDataProvider
      */
+    #[DataProvider('isFieldProtectedDataProvider')]
     public function testIsFieldProtected(string $fieldName, bool $expected): void
     {
         $result = $this->checker->isFieldProtected($fieldName);

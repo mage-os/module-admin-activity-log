@@ -46,15 +46,7 @@ class DeleteAfterTest extends TestCase
 
     private function createObserverWithObject(DataObject $object): Observer
     {
-        $event = $this->getMockBuilder(Event::class)
-            ->addMethods(['getObject'])
-            ->getMock();
-        $event->method('getObject')->willReturn($object);
-
-        $observer = $this->createMock(Observer::class);
-        $observer->method('getEvent')->willReturn($event);
-
-        return $observer;
+        return new Observer(['event' => new Event(['object' => $object])]);
     }
 
     public function testAlwaysCallsModelDeleteAfter(): void

@@ -16,10 +16,6 @@ namespace MageOS\AdminActivityLog\Model;
 use Magento\Framework\Phrase;
 use MageOS\AdminActivityLog\Model\Config\Data;
 
-/**
- * Class Config
- * @package MageOS\AdminActivityLog\Model
- */
 class Config
 {
     /**
@@ -65,12 +61,12 @@ class Config
     public function getControllerActions(): array
     {
         $actions = [];
-        foreach ($this->xmlConfig as $module => $config) {
+        foreach ($this->xmlConfig as $config) {
             if (isset($config['actions'])) {
-                $actions = array_merge($actions, array_keys($config['actions']));
+                $actions[] = array_keys($config['actions']);
             }
         }
-        return $actions;
+        return array_merge([], ...$actions);
     }
 
     /**

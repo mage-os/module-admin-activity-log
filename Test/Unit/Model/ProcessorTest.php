@@ -39,6 +39,7 @@ use MageOS\AdminActivityLog\Model\Processor;
 use MageOS\AdminActivityLog\Model\Processor\ActivityContext;
 use MageOS\AdminActivityLog\Model\Processor\RequestContext;
 use Magento\Framework\DB\Adapter\AdapterInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -96,6 +97,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider escapeStringDataProvider
      */
+    #[DataProvider('escapeStringDataProvider')]
     public function testEscapeString(string $input, string $delimiter, string $expected): void
     {
         $result = $this->processor->escapeString($input, $delimiter);
@@ -160,6 +162,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider isValidActionDataProvider
      */
+    #[DataProvider('isValidActionDataProvider')]
     public function testIsValidAction(string $module, string $fullAction, bool $expected): void
     {
         $result = $this->processor->isValidAction($module, $fullAction);
@@ -392,6 +395,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider sanitizeForwardedIpDataProvider
      */
+    #[DataProvider('sanitizeForwardedIpDataProvider')]
     public function testSanitizeForwardedIp(?string $input, ?string $expected): void
     {
         $result = $this->processor->sanitizeForwardedIp($input);
@@ -549,6 +553,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider salesCommentDataProvider
      */
+    #[DataProvider('salesCommentDataProvider')]
     public function testGetEditUrlLinksSalesCommentToOrderOfParentDocument(
         string $commentClass,
         string $parentClass,
@@ -579,6 +584,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider salesCommentDataProvider
      */
+    #[DataProvider('salesCommentDataProvider')]
     public function testGetEditUrlIsEmptyForSalesCommentWithoutParentDocument(
         string $commentClass,
         string $parentClass,
@@ -623,6 +629,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider salesOrderModelDataProvider
      */
+    #[DataProvider('salesOrderModelDataProvider')]
     public function testGetEditUrlResolvesOrderIdOfSalesOrderModels(array $data, string $expected): void
     {
         $this->initSalesOrderEvent();
@@ -662,6 +669,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider customerModuleDataProvider
      */
+    #[DataProvider('customerModuleDataProvider')]
     public function testGetEditUrlLinksCustomerToCustomerEditPage(string $module): void
     {
         $this->skipUnlessClassesExist(Customer::class);
@@ -681,6 +689,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider customerModuleDataProvider
      */
+    #[DataProvider('customerModuleDataProvider')]
     public function testGetEditUrlLinksCustomerAddressToCustomerEditPage(string $module): void
     {
         $this->skipUnlessClassesExist(CustomerAddress::class);
@@ -702,6 +711,7 @@ class ProcessorTest extends TestCase
     /**
      * @dataProvider customerModuleDataProvider
      */
+    #[DataProvider('customerModuleDataProvider')]
     public function testGetEditUrlIsEmptyForCustomerWithoutId(string $module): void
     {
         $this->skipUnlessClassesExist(Customer::class);

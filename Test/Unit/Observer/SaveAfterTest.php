@@ -46,60 +46,17 @@ class SaveAfterTest extends TestCase
 
     private function createObserverWithObject(DataObject $object): Observer
     {
-        $event = $this->getMockBuilder(Event::class)
-            ->addMethods(['getObject'])
-            ->getMock();
-        $event->method('getObject')->willReturn($object);
-
-        $observer = $this->createMock(Observer::class);
-        $observer->method('getEvent')->willReturn($event);
-
-        return $observer;
+        return new Observer(['event' => new Event(['object' => $object])]);
     }
 
-    /**
-     * Create a mock that supports getCheckIfIsNew, getData (array iteration), and setOrigData
-     */
-    private function createObjectMockForNew(array $data = []): DataObject&MockObject
+    private function createNewObject(array $data = []): OrigDataModel
     {
-        $origData = [];
-
-        $object = $this->getMockBuilder(DataObject::class)
-            ->addMethods(['getCheckIfIsNew', 'setOrigData', 'getOrigData'])
-            ->onlyMethods(['getData'])
-            ->getMock();
-
-        $object->method('getCheckIfIsNew')->willReturn(true);
-
-        $allData = array_merge($data, ['check_if_is_new' => true]);
-        $object->method('getData')
-            ->willReturnCallback(function ($key = '') use ($allData) {
-                if ($key === '') {
-                    return $allData;
-                }
-                return $allData[$key] ?? null;
-            });
-
-        $object->method('setOrigData')
-            ->willReturnCallback(function ($key, $value) use ($object, &$origData) {
-                $origData[$key] = $value;
-                return $object;
-            });
-
-        $object->method('getOrigData')
-            ->willReturnCallback(function ($key = null) use (&$origData) {
-                if ($key === null) {
-                    return $origData;
-                }
-                return $origData[$key] ?? null;
-            });
-
-        return $object;
+        return new OrigDataModel(array_merge($data, ['check_if_is_new' => true]));
     }
 
     public function testCallsModelAddAfterForNewNonSystemConfigObject(): void
     {
-        $object = $this->createObjectMockForNew();
+        $object = $this->createNewObject();
 
         $this->processor->method('getInitAction')->willReturn('catalog_product_save');
         $this->processor->expects($this->once())->method('modelAddAfter')->with($object);
@@ -110,7 +67,7 @@ class SaveAfterTest extends TestCase
 
     public function testCallsModelEditAfterForNewSystemConfigObject(): void
     {
-        $object = $this->createObjectMockForNew();
+        $object = $this->createNewObject();
 
         $this->processor->method('getInitAction')->willReturn(SaveAfter::SYSTEM_CONFIG);
         $this->processor->expects($this->once())->method('modelEditAfter')->with($object);
@@ -121,7 +78,7 @@ class SaveAfterTest extends TestCase
 
     public function testDoesNotPolluteOrigDataForNewObjects(): void
     {
-        $object = $this->createObjectMockForNew([
+        $object = $this->createNewObject([
             'entity_id' => 42,
             'name' => 'Product',
             'sku' => 'ABC',

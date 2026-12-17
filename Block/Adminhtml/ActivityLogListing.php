@@ -23,10 +23,6 @@ use MageOS\AdminActivityLog\Api\ActivityRepositoryInterface;
 use MageOS\AdminActivityLog\Api\FieldCheckerInterface;
 use MageOS\AdminActivityLog\Helper\Browser;
 
-/**
- * Class ActivityLogListing
- * @package MageOS\AdminActivityLog\Block\Adminhtml
- */
 class ActivityLogListing extends Template
 {
     protected $_template = 'MageOS_AdminActivityLog::log_listing.phtml';

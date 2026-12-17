@@ -18,10 +18,6 @@ use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 use MageOS\AdminActivityLog\Helper\Browser;
 
-/**
- * Class UserAgentColumn
- * @package MageOS\AdminActivityLog\Ui\Component\Listing\Column
- */
 class UserAgentColumn extends Column
 {
     /**

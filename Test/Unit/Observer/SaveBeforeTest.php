@@ -51,66 +51,17 @@ class SaveBeforeTest extends TestCase
 
     private function createObserverWithObject(DataObject $object): Observer
     {
-        $event = $this->getMockBuilder(Event::class)
-            ->addMethods(['getObject'])
-            ->getMock();
-        $event->method('getObject')->willReturn($object);
-
-        $observer = $this->createMock(Observer::class);
-        $observer->method('getEvent')->willReturn($event);
-
-        return $observer;
+        return new Observer(['event' => new Event(['object' => $object])]);
     }
 
-    /**
-     * Create a mock that supports getId, setCheckIfIsNew, getCheckIfIsNew, and setOrigData/getOrigData
-     *
-     * @param mixed $id
-     * @param array<string, mixed> $data
-     * @return DataObject&MockObject
-     */
-    private function createObjectMock(mixed $id = null, array $data = []): DataObject&MockObject
+    private function createObject(mixed $id = null): OrigDataModel
     {
-        $checkIfIsNew = null;
-        $origData = [];
-
-        $object = $this->getMockBuilder(DataObject::class)
-            ->addMethods(['getId', 'setCheckIfIsNew', 'getCheckIfIsNew', 'setOrigData', 'getOrigData'])
-            ->getMock();
-
-        $object->method('getId')->willReturn($id);
-
-        $object->method('setCheckIfIsNew')
-            ->willReturnCallback(function ($value) use ($object, &$checkIfIsNew) {
-                $checkIfIsNew = $value;
-                return $object;
-            });
-
-        $object->method('getCheckIfIsNew')
-            ->willReturnCallback(function () use (&$checkIfIsNew) {
-                return $checkIfIsNew;
-            });
-
-        $object->method('setOrigData')
-            ->willReturnCallback(function ($key, $value) use ($object, &$origData) {
-                $origData[$key] = $value;
-                return $object;
-            });
-
-        $object->method('getOrigData')
-            ->willReturnCallback(function ($key = null) use (&$origData) {
-                if ($key === null) {
-                    return $origData;
-                }
-                return $origData[$key] ?? null;
-            });
-
-        return $object;
+        return new OrigDataModel(['id' => $id]);
     }
 
     public function testSetsCheckIfIsNewTrueWhenIdIsZero(): void
     {
-        $object = $this->createObjectMock(0);
+        $object = $this->createObject(0);
         $this->processor->method('validate')->willReturn(false);
 
         $this->subject->execute($this->createObserverWithObject($object));
@@ -120,7 +71,7 @@ class SaveBeforeTest extends TestCase
 
     public function testSetsCheckIfIsNewFalseWhenIdIsNonZero(): void
     {
-        $object = $this->createObjectMock(42);
+        $object = $this->createObject(42);
         $this->processor->method('validate')->willReturn(false);
 
         $this->subject->execute($this->createObserverWithObject($object));
@@ -130,7 +81,7 @@ class SaveBeforeTest extends TestCase
 
     public function testLoadsOrigDataWhenProcessorValidates(): void
     {
-        $object = $this->createObjectMock(10);
+        $object = $this->createObject(10);
         $oldData = new DataObject(['name' => 'Old Name', 'status' => 'active']);
 
         $this->processor->method('validate')->willReturn(true);
@@ -144,7 +95,7 @@ class SaveBeforeTest extends TestCase
 
     public function testSkipsOrigDataWhenProcessorDoesNotValidate(): void
     {
-        $object = $this->createObjectMock(10);
+        $object = $this->createObject(10);
         $this->processor->method('validate')->willReturn(false);
 
         $this->activityRepository->expects($this->never())
@@ -155,7 +106,7 @@ class SaveBeforeTest extends TestCase
 
     public function testSkipsOrigDataForThemeConfiguration(): void
     {
-        $object = $this->createObjectMock(10);
+        $object = $this->createObject(10);
         $this->processor->method('validate')->willReturn(true);
         $this->processor->method('getEventConfig')
             ->with('module')
@@ -169,18 +120,18 @@ class SaveBeforeTest extends TestCase
 
     public function testReturnsEarlyWhenGetOldDataReturnsFalse(): void
     {
-        $object = $this->createObjectMock(10);
+        $object = $this->createObject(10);
         $this->processor->method('validate')->willReturn(true);
         $this->activityRepository->method('getOldData')->willReturn(false);
 
-        $object->expects($this->never())->method('setOrigData');
-
         $this->subject->execute($this->createObserverWithObject($object));
+
+        $this->assertSame([], $object->getOrigData());
     }
 
     public function testSetsCheckIfIsNewTrueWhenIdIsNull(): void
     {
-        $object = $this->createObjectMock(null);
+        $object = $this->createObject(null);
         $this->processor->method('validate')->willReturn(false);
 
         $this->subject->execute($this->createObserverWithObject($object));

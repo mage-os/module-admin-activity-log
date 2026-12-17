@@ -17,10 +17,6 @@ use Magento\Framework\Config\SchemaLocatorInterface;
 use Magento\Framework\Module\Dir;
 use Magento\Framework\Module\Dir\Reader;
 
-/**
- * Class SchemaLocator
- * @package MageOS\AdminActivityLog\Model\Config
- */
 class SchemaLocator implements SchemaLocatorInterface
 {
     public const CONFIG_FILE_SCHEMA = 'adminactivity.xsd';

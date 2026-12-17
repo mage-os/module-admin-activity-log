@@ -15,10 +15,6 @@ namespace MageOS\AdminActivityLog\Ui\Component\Listing\Column;
 
 use Magento\Store\Ui\Component\Listing\Column\Store;
 
-/**
- * Class StoreColumn
- * @package MageOS\AdminActivityLog\Ui\Component\Listing\Column
- */
 class StoreColumn extends Store
 {
     public const KEY_FIELD = 'store_id';

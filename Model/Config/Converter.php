@@ -18,10 +18,6 @@ use DOMNode;
 use DOMXPath;
 use Magento\Framework\Config\ConverterInterface;
 
-/**
- * Class Converter
- * @package MageOS\AdminActivityLog\Model\Config
- */
 class Converter implements ConverterInterface
 {
     /**

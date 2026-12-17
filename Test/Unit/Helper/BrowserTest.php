@@ -44,12 +44,14 @@ class BrowserTest extends TestCase
     {
         return [
             'iPhone without Version token' => [
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 17_7_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+                'Mozilla/5.0 (iPhone; CPU iPhone OS 17_7_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+                    . 'Mobile/15E148',
                 Browser::BROWSER_IPHONE,
                 Browser::VERSION_UNKNOWN,
             ],
             'iPhone Safari without Version token' => [
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1',
+                'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+                    . 'Mobile/15E148 Safari/604.1',
                 Browser::BROWSER_IPHONE,
                 Browser::VERSION_UNKNOWN,
             ],
@@ -59,17 +61,20 @@ class BrowserTest extends TestCase
                 Browser::VERSION_UNKNOWN,
             ],
             'iPhone Safari' => [
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1',
+                'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+                    . 'Version/18.6 Mobile/15E148 Safari/604.1',
                 Browser::BROWSER_IPHONE,
                 '18.6',
             ],
             'iPhone Chrome' => [
-                'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1',
+                'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+                    . 'CriOS/141.0.7390.96 Mobile/15E148 Safari/604.1',
                 Browser::BROWSER_CHROME,
                 '141.0.7390.96',
             ],
             'Safari without Version token' => [
-                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Safari/605.1.15',
+                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+                    . 'Safari/605.1.15',
                 Browser::BROWSER_SAFARI,
                 Browser::VERSION_UNKNOWN,
             ],

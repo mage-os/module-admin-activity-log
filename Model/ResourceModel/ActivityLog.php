@@ -15,10 +15,6 @@ namespace MageOS\AdminActivityLog\Model\ResourceModel;
 
 use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
 
-/**
- * Class ActivityLog
- * @package MageOS\AdminActivityLog\Model\ResourceModel
- */
 class ActivityLog extends AbstractDb
 {
     public function _construct(): void

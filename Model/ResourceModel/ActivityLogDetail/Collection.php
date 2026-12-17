@@ -16,10 +16,6 @@ namespace MageOS\AdminActivityLog\Model\ResourceModel\ActivityLogDetail;
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 use MageOS\AdminActivityLog\Model\ResourceModel\ActivityLogDetail;
 
-/**
- * Class Collection
- * @package MageOS\AdminActivityLog\Model\ResourceModel\ActivityLogDetail
- */
 class Collection extends AbstractCollection
 {
     public function _construct(): void

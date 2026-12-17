@@ -23,10 +23,6 @@ use MageOS\AdminActivityLog\Model\ActivityLog;
 use MageOS\AdminActivityLog\Model\ActivityLogDetail;
 use MageOS\AdminActivityLog\Model\Processor;
 
-/**
- * Class PostDispatch
- * @package MageOS\AdminActivityLog\Model\Handler
- */
 class PostDispatch
 {
     /**

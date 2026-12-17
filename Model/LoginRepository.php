@@ -18,10 +18,6 @@ use MageOS\AdminActivityLog\Api\LoginRepositoryInterface;
 use MageOS\AdminActivityLog\Model\ResourceModel\Login\Collection;
 use MageOS\AdminActivityLog\Model\ResourceModel\Login\CollectionFactory;
 
-/**
- * Class LoginRepository
- * @package MageOS\AdminActivityLog\Model
- */
 class LoginRepository implements LoginRepositoryInterface
 {
     public const LOGIN_SUCCESS = 1;

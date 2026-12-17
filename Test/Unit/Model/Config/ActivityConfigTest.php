@@ -17,24 +17,10 @@ use Magento\Framework\App\Config\Value;
 use Magento\Framework\DataObject;
 use MageOS\AdminActivityLog\Model\Config;
 use MageOS\AdminActivityLog\Model\Config\ActivityConfig;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
-
-/**
- * Test class that simulates Magento's Interceptor pattern
- * Interceptors are generated classes that extend the original class
- */
-class ValueInterceptor extends Value
-{
-}
-
-/**
- * Another test subclass for inheritance testing
- */
-class CustomConfigValue extends Value
-{
-}
 
 class ActivityConfigTest extends TestCase
 {
@@ -56,6 +42,7 @@ class ActivityConfigTest extends TestCase
     /**
      * @dataProvider isWildCardModelDataProvider
      */
+    #[DataProvider('isWildCardModelDataProvider')]
     public function testIsWildCardModel(DataObject|string $model, bool $expected): void
     {
         $result = $this->activityConfig->isWildCardModel($model);

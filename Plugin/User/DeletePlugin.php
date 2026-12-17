@@ -19,7 +19,6 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Class Delete
- * @package MageOS\AdminActivityLog\Plugin\User
  */
 class DeletePlugin
 {

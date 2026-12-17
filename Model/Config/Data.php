@@ -13,10 +13,6 @@ declare(strict_types=1);
 
 namespace MageOS\AdminActivityLog\Model\Config;
 
-/**
- * Class Data
- * @package MageOS\AdminActivityLog\Model\Config
- */
 class Data extends \Magento\Framework\Config\Data
 {
 

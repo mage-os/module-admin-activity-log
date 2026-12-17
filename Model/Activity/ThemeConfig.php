@@ -21,7 +21,6 @@ use MageOS\AdminActivityLog\Api\Activity\ModelInterface;
  *
  * Old and new values come from the per-field config value model.
  *
- * @package MageOS\AdminActivityLog\Model\Activity
  */
 class ThemeConfig implements ModelInterface
 {

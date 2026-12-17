@@ -16,10 +16,6 @@ use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Framework\App\Helper\Context;
 use Stringable;
 
-/**
- * Class Browser
- * @package MageOS\AdminActivityLog\Helper
- */
 class Browser extends AbstractHelper implements Stringable
 {
     /**
@@ -76,7 +72,8 @@ class Browser extends AbstractHelper implements Stringable
     public const BROWSER_WEBTV = 'WebTV'; // http://www.webtv.net/pc/
     public const BROWSER_EDGE = 'Edge'; // https://www.microsoft.com/edge
     public const BROWSER_IE = 'Internet Explorer'; // http://www.microsoft.com/ie/
-    public const BROWSER_POCKET_IE = 'Pocket Internet Explorer'; // http://en.wikipedia.org/wiki/Internet_Explorer_Mobile
+    // http://en.wikipedia.org/wiki/Internet_Explorer_Mobile
+    public const BROWSER_POCKET_IE = 'Pocket Internet Explorer';
     public const BROWSER_KONQUEROR = 'Konqueror'; // http://www.konqueror.org/
     public const BROWSER_ICAB = 'iCab'; // http://www.icab.de/
     public const BROWSER_OMNIWEB = 'OmniWeb'; // http://www.omnigroup.com/applications/omniweb/
@@ -923,8 +920,8 @@ class Browser extends AbstractHelper implements Stringable
             $this->setBrowser(self::BROWSER_IE);
             $this->setVersion('11.0');
             return true;
-        } // Test for v1 - v1.5 IE
-        elseif (stripos($this->agent, 'microsoft internet explorer') !== false) {
+        } elseif (stripos($this->agent, 'microsoft internet explorer') !== false) {
+            // Test for v1 - v1.5 IE
             $this->setBrowser(self::BROWSER_IE);
             $this->setVersion('1.0');
             $aresult = stristr($this->agent, '/');
@@ -932,8 +929,8 @@ class Browser extends AbstractHelper implements Stringable
                 $this->setVersion('1.5');
             }
             return true;
-        } // Test for versions > 1.5
-        elseif (stripos($this->agent, 'msie') !== false && stripos($this->agent, 'opera') === false) {
+        } elseif (stripos($this->agent, 'msie') !== false && stripos($this->agent, 'opera') === false) {
+            // Test for versions > 1.5
             // See if the browser is the odd MSN Explorer
             if (stripos($this->agent, 'msnb') !== false) {
                 $aresult = explode(' ', stristr(str_replace(';', '; ', $this->agent), 'MSN'));
@@ -978,8 +975,8 @@ class Browser extends AbstractHelper implements Stringable
                 }
                 return true;
             }
-        } // Test for versions > IE 10
-        else {
+        } else {
+            // Test for versions > IE 10
             if (stripos($this->agent, 'trident') !== false) {
                 $this->setBrowser(self::BROWSER_IE);
                 $result = explode('rv:', $this->agent);
@@ -987,8 +984,8 @@ class Browser extends AbstractHelper implements Stringable
                     $this->setVersion(preg_replace('/[^0-9.]+/', '', $result[1]));
                     $this->agent = str_replace(["Mozilla", "Gecko"], "MSIE", $this->agent);
                 }
-            } // Test for Pocket IE
-            else {
+            } else {
+                // Test for Pocket IE
                 if (stripos($this->agent, 'mspie') !== false || stripos($this->agent, 'pocket') !== false) {
                     $aresult = explode(' ', stristr($this->agent, 'mspie'));
                     if (isset($aresult[1])) {
@@ -1251,19 +1248,19 @@ class Browser extends AbstractHelper implements Stringable
     protected function checkBrowserNetscapeNavigator9Plus(): bool
     {
         if (stripos($this->agent, 'Firefox') !== false && preg_match(
-                '/Navigator\/([^ ]*)/i',
-                $this->agent,
-                $matches
-            )) {
+            '/Navigator\/([^ ]*)/i',
+            $this->agent,
+            $matches
+        )) {
             $this->setVersion($matches[1]);
             $this->setBrowser(self::BROWSER_NETSCAPE_NAVIGATOR);
             return true;
         } else {
             if (stripos($this->agent, 'Firefox') === false && preg_match(
-                    '/Netscape6?\/([^ ]*)/i',
-                    $this->agent,
-                    $matches
-                )) {
+                '/Netscape6?\/([^ ]*)/i',
+                $this->agent,
+                $matches
+            )) {
                 $this->setVersion($matches[1]);
                 $this->setBrowser(self::BROWSER_NETSCAPE_NAVIGATOR);
                 return true;
@@ -1279,10 +1276,10 @@ class Browser extends AbstractHelper implements Stringable
     protected function checkBrowserShiretoko(): bool
     {
         if (stripos($this->agent, 'Mozilla') !== false && preg_match(
-                '/Shiretoko\/([^ ]*)/i',
-                $this->agent,
-                $matches
-            )) {
+            '/Shiretoko\/([^ ]*)/i',
+            $this->agent,
+            $matches
+        )) {
             $this->setVersion($matches[1]);
             $this->setBrowser(self::BROWSER_SHIRETOKO);
             return true;
@@ -1378,9 +1375,9 @@ class Browser extends AbstractHelper implements Stringable
     protected function checkBrowserMozilla(): bool
     {
         if (stripos($this->agent, 'mozilla') !== false && preg_match(
-                '/rv:[0-9].[0-9][a-b]?/i',
-                $this->agent
-            ) && stripos($this->agent, 'netscape') === false) {
+            '/rv:[0-9].[0-9][a-b]?/i',
+            $this->agent
+        ) && stripos($this->agent, 'netscape') === false) {
             $aversion = explode(' ', stristr($this->agent, 'rv:'));
             preg_match('/rv:[0-9].[0-9][a-b]?/i', $this->agent, $aversion);
             $this->setVersion(str_replace('rv:', '', $aversion[0]));
@@ -1388,19 +1385,19 @@ class Browser extends AbstractHelper implements Stringable
             return true;
         } else {
             if (stripos($this->agent, 'mozilla') !== false && preg_match(
-                    '/rv:[0-9]\.[0-9]/i',
-                    $this->agent
-                ) && stripos($this->agent, 'netscape') === false) {
+                '/rv:[0-9]\.[0-9]/i',
+                $this->agent
+            ) && stripos($this->agent, 'netscape') === false) {
                 $aversion = explode('', stristr($this->agent, 'rv:'));
                 $this->setVersion(str_replace('rv:', '', $aversion[0]));
                 $this->setBrowser(self::BROWSER_MOZILLA);
                 return true;
             } else {
                 if (stripos($this->agent, 'mozilla') !== false && preg_match(
-                        '/mozilla\/([^ ]*)/i',
-                        $this->agent,
-                        $matches
-                    ) && stripos($this->agent, 'netscape') === false) {
+                    '/mozilla\/([^ ]*)/i',
+                    $this->agent,
+                    $matches
+                ) && stripos($this->agent, 'netscape') === false) {
                     $this->setVersion($matches[1]);
                     $this->setBrowser(self::BROWSER_MOZILLA);
                     return true;
@@ -1775,9 +1772,9 @@ class Browser extends AbstractHelper implements Stringable
                     } elseif (stripos($this->agent, 'Silk') !== false) {
                         $this->platform = self::PLATFORM_FIRE_OS;
                     } elseif (stripos($this->agent, 'linux') !== false && stripos(
-                            $this->agent,
-                            'SMART-TV'
-                        ) !== false) {
+                        $this->agent,
+                        'SMART-TV'
+                    ) !== false) {
                         $this->platform = self::PLATFORM_LINUX . '/' . self::PLATFORM_SMART_TV;
                     } elseif (stripos($this->agent, 'linux') !== false) {
                         $this->platform = self::PLATFORM_LINUX;
