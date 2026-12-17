@@ -13,7 +13,7 @@ declare(strict_types=1);
 namespace MageOS\AdminActivityLog\Test\Unit\Plugin;
 
 use Magento\Backend\Model\Auth;
-use Magento\Backend\Model\Auth\Session;
+use Magento\Framework\DataObject;
 use Magento\User\Model\User;
 use MageOS\AdminActivityLog\Api\ActivityConfigInterface;
 use MageOS\AdminActivityLog\Api\LoginRepositoryInterface;
@@ -49,11 +49,7 @@ class AuthPluginTest extends TestCase
         $this->activityConfig->method('isLoginEnabled')->willReturn(true);
 
         $user = $this->createMock(User::class);
-        $session = $this->getMockBuilder(Session::class)
-            ->disableOriginalConstructor()
-            ->addMethods(['getUser'])
-            ->getMock();
-        $session->method('getUser')->willReturn($user);
+        $session = new DataObject(['user' => $user]);
         $this->auth->method('getAuthStorage')->willReturn($session);
 
         $this->loginRepository->expects($this->once())
@@ -81,11 +77,7 @@ class AuthPluginTest extends TestCase
     {
         $this->activityConfig->method('isLoginEnabled')->willReturn(true);
 
-        $session = $this->getMockBuilder(Session::class)
-            ->disableOriginalConstructor()
-            ->addMethods(['getUser'])
-            ->getMock();
-        $session->method('getUser')->willReturn(null);
+        $session = new DataObject(['user' => null]);
         $this->auth->method('getAuthStorage')->willReturn($session);
 
         $this->loginRepository->expects($this->never())
@@ -122,11 +114,7 @@ class AuthPluginTest extends TestCase
         $this->activityConfig->method('isLoginEnabled')->willReturn(true);
 
         $user = $this->createMock(User::class);
-        $session = $this->getMockBuilder(Session::class)
-            ->disableOriginalConstructor()
-            ->addMethods(['getUser'])
-            ->getMock();
-        $session->method('getUser')->willReturn($user);
+        $session = new DataObject(['user' => $user]);
         $this->auth->method('getAuthStorage')->willReturn($session);
 
         $this->loginRepository->method('setUser')->willReturn($this->loginRepository);
@@ -144,11 +132,7 @@ class AuthPluginTest extends TestCase
         $this->activityConfig->method('isLoginEnabled')->willReturn(true);
 
         $user = $this->createMock(User::class);
-        $session = $this->getMockBuilder(Session::class)
-            ->disableOriginalConstructor()
-            ->addMethods(['getUser'])
-            ->getMock();
-        $session->method('getUser')->willReturn($user);
+        $session = new DataObject(['user' => $user]);
         $this->auth->method('getAuthStorage')->willReturn($session);
 
         $this->loginRepository->method('setUser')->willReturn($this->loginRepository);

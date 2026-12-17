@@ -52,9 +52,7 @@ class LoginFailedTest extends TestCase
     {
         $this->activityConfig->method('isLoginEnabled')->willReturn(false);
 
-        $observer = $this->getMockBuilder(Observer::class)
-            ->addMethods(['getUserName', 'getException'])
-            ->getMock();
+        $observer = new Observer();
 
         $this->loginRepository->expects($this->never())->method('setUser');
 
@@ -67,11 +65,7 @@ class LoginFailedTest extends TestCase
 
         $exception = new \Exception('Invalid password');
 
-        $observer = $this->getMockBuilder(Observer::class)
-            ->addMethods(['getUserName', 'getException'])
-            ->getMock();
-        $observer->method('getUserName')->willReturn('admin');
-        $observer->method('getException')->willReturn($exception);
+        $observer = new Observer(['user_name' => 'admin', 'exception' => $exception]);
 
         $loadedUser = $this->createMock(User::class);
         $this->user->expects($this->once())
@@ -100,11 +94,7 @@ class LoginFailedTest extends TestCase
 
         $exception = new \Exception('Empty credentials');
 
-        $observer = $this->getMockBuilder(Observer::class)
-            ->addMethods(['getUserName', 'getException'])
-            ->getMock();
-        $observer->method('getUserName')->willReturn(null);
-        $observer->method('getException')->willReturn($exception);
+        $observer = new Observer(['user_name' => null, 'exception' => $exception]);
 
         $this->user->expects($this->once())
             ->method('setUserName')
