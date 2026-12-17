@@ -19,10 +19,6 @@ use Magento\Backend\Model\View\Result\Page;
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\View\Result\PageFactory;
 
-/**
- * Class Index
- * @package MageOS\AdminActivityLog\Controller\Adminhtml\Login
- */
 class Index extends Action implements HttpGetActionInterface
 {
     public const ADMIN_RESOURCE = 'MageOS_AdminActivityLog::login_activity';

@@ -20,10 +20,6 @@ use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-/**
- * Class ViewAction
- * @package MageOS\AdminActivityLog\Ui\Component\Listing\Column
- */
 class ViewAction extends Column
 {
     /**

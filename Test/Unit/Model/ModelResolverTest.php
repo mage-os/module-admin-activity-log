@@ -33,8 +33,13 @@ class ModelResolverTest extends TestCase
         $mockModel = $this->mockModel;
 
         $this->mockFactory = new class ($mockModel) {
-            public function __construct(private readonly Activity $model) {}
-            public function create(): Activity { return $this->model; }
+            public function __construct(private readonly Activity $model)
+            {
+            }
+            public function create(): Activity
+            {
+                return $this->model;
+            }
         };
 
         $this->modelResolver = new ModelResolver();

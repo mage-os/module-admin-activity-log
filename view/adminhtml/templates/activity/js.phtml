@@ -107,4 +107,5 @@ $script = <<<JS
         window.adminActivityLogView = adminActivityLogView;
     });
 JS;
-echo $secureRenderer->renderTag('script', [], $script, false);
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>

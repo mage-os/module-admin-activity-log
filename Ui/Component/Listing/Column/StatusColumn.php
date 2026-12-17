@@ -18,10 +18,6 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-/**
- * Class StatusColumn
- * @package MageOS\AdminActivityLog\Ui\Component\Listing\Column
- */
 class StatusColumn extends Column
 {
     public function __construct(

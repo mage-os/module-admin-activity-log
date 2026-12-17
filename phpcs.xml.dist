@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ruleset name="MageOS_AdminActivityLog">
+    <description>Magento2 standard. Warnings fail the build; exclusions below are the deliberate exceptions.</description>
+
+    <!-- The module's allow-plugins: false keeps dealerdirect from registering these -->
+    <config name="installed_paths" value="vendor/magento/magento-coding-standard,vendor/magento/php-compatibility-fork,vendor/phpcsstandards/phpcsutils"/>
+
+    <file>.</file>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+
+    <rule ref="Magento2">
+        <!-- Docblocks only where they add something beyond the typed signature -->
+        <exclude name="Magento2.Annotation.MethodAnnotationStructure"/>
+        <exclude name="Magento2.Annotation.MethodArguments"/>
+        <exclude name="Magento2.Commenting.ClassPropertyPHPDocFormatting"/>
+    </rule>
+
+    <!-- Wrapping would add whitespace inside textarea and span content -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>*.phtml</exclude-pattern>
+    </rule>
+
+    <!-- User-agent parser adapted from a third-party library: deeply nested by design, and reset() reads the raw header -->
+    <rule ref="Generic.Metrics.NestingLevel">
+        <exclude-pattern>Helper/Browser.php</exclude-pattern>
+    </rule>
+    <rule ref="Magento2.Security.Superglobal">
+        <exclude-pattern>Helper/Browser.php</exclude-pattern>
+    </rule>
+</ruleset>

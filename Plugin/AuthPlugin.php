@@ -21,7 +21,6 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Class Auth
- * @package MageOS\AdminActivityLog\Plugin
  */
 class AuthPlugin
 {

@@ -17,7 +17,6 @@ use Magento\Framework\DataObject;
 
 /**
  * Interface ModelInterface
- * @package MageOS\AdminActivityLog\Api\Activity
  */
 interface ModelInterface
 {

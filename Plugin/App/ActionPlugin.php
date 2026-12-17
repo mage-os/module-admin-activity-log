@@ -19,7 +19,6 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Class Action
- * @package MageOS\AdminActivityLog\Plugin\App
  */
 class ActionPlugin
 {

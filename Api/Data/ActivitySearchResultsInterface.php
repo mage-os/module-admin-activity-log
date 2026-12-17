@@ -18,7 +18,6 @@ use MageOS\AdminActivityLog\Model\Activity;
 
 /**
  * Interface LogSearchResultsInterface
- * @package KiwiCommerce\EnhancedSMTP\Api\Data
  */
 interface ActivitySearchResultsInterface extends SearchResultsInterface
 {

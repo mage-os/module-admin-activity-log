@@ -18,10 +18,6 @@ use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 use MageOS\AdminActivityLog\Helper\Browser;
 
-/**
- * Class BrowserColumn
- * @package MageOS\AdminActivityLog\Ui\Component\Listing\Column
- */
 class BrowserColumn extends Column
 {
     /**

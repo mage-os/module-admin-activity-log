@@ -20,10 +20,6 @@ use Magento\Framework\App\Config\ValueFactory;
 use Magento\Framework\DataObject;
 use MageOS\AdminActivityLog\Api\Activity\ModelInterface;
 
-/**
- * Class SystemConfig
- * @package MageOS\AdminActivityLog\Model\Activity
- */
 class SystemConfig implements ModelInterface
 {
     public const MODULE_SYSTEM_CONFIGURATION = 'system_configuration';

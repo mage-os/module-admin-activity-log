@@ -207,7 +207,9 @@ class Processor
      */
     public function modelEditAfter($model): static
     {
-        $label = ($this->eventConfig['action'] === self::SAVE_ACTION) ? self::EDIT_ACTION : $this->eventConfig['action'];
+        $label = ($this->eventConfig['action'] === self::SAVE_ACTION)
+            ? self::EDIT_ACTION
+            : $this->eventConfig['action'];
         if ($this->validate($model)) {
             $logData = $this->handler->modelEdit($model, $this->getMethod());
             if (!empty($logData)) {

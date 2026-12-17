@@ -96,7 +96,8 @@ class ActivityLogListingTest extends TestCase
     {
         $id = 1;
         $storeId = 0;
-        $userAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0';
+        $userAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 '
+            . 'Safari/537.36 Edg/143.0.0.0';
         $user = 'user';
         $module = 'System Configuration';
         $name = 'John Smith';
@@ -147,5 +148,4 @@ class ActivityLogListingTest extends TestCase
 
         $this->assertEquals($result, $this->block->getAdminDetails());
     }
-
 }
