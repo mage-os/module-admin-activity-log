@@ -20,6 +20,7 @@ use MageOS\AdminActivityLog\Api\ActivityRepositoryInterface;
 use MageOS\AdminActivityLog\Model\Activity\ThemeConfig;
 use MageOS\AdminActivityLog\Model\Processor;
 use MageOS\AdminActivityLog\Observer\SaveBefore;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -137,5 +138,38 @@ class SaveBeforeTest extends TestCase
         $this->subject->execute($this->createObserverWithObject($object));
 
         $this->assertTrue($object->getCheckIfIsNew());
+    }
+
+    #[DataProvider('storedDataProvider')]
+    public function testDecidesWhetherTheEntityIsNew(
+        int|string|null $entityId,
+        bool $hasStoredData,
+        bool $expectedNew
+    ): void {
+        $object = $this->createObject($entityId);
+        $this->processor->method('validate')->willReturn(true);
+        $this->activityRepository->method('getOldData')->willReturn(
+            $hasStoredData ? new DataObject(['id' => $entityId, 'name' => 'Stored']) : false
+        );
+
+        $this->subject->execute($this->createObserverWithObject($object));
+
+        $this->assertSame($expectedNew, $object->getCheckIfIsNew());
+        $this->assertSame($hasStoredData ? 'Stored' : null, $object->getOrigData('name'));
+    }
+
+    /**
+     * @return array<string, array{int|string|null, bool, bool}>
+     */
+    public static function storedDataProvider(): array
+    {
+        return [
+            'no ID' => [null, false, true],
+            'empty ID' => ['', false, true],
+            'numeric ID, stored' => [42, true, false],
+            'numeric string ID, stored' => ['42', true, false],
+            'string key, stored (e.g. an existing inventory source)' => ['warehouse_de', true, false],
+            'string key, not stored yet (a new inventory source)' => ['warehouse_at', false, true],
+        ];
     }
 }
