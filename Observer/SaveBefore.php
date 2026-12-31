@@ -43,8 +43,12 @@ class SaveBefore extends AbstractActivityObserver
             $data = $this->activityRepository->getOldData($object);
             if (!$data) {
                 // A key that is not database-assigned (e.g. an inventory source's source_code) is
-                // already set before the first save, so only a missing stored row tells it is new.
-                if (!is_numeric($entityId) && !$this->isNewId($entityId)) {
+                // already set before the first save. Without a stored row (there is none, or the
+                // model has no registered factory), only a model that was itself loaded is an edit.
+                if (!is_numeric($entityId)
+                    && !$this->isNewId($entityId)
+                    && $object->getOrigData($object->getIdFieldName()) !== $entityId
+                ) {
                     $object->setCheckIfIsNew(true);
                 }
                 return;
@@ -59,7 +63,8 @@ class SaveBefore extends AbstractActivityObserver
      * Whether an entity ID marks an entity that has not been saved yet.
      *
      * A numeric ID is database-assigned, so 0 or none means new. A non-numeric ID (a string key
-     * such as a source code) is never 0, and is only decided against the stored data in process().
+     * such as a source code) is never 0, and is decided in process()
+     * against the stored or originally loaded data.
      *
      * @param mixed $entityId
      * @return bool

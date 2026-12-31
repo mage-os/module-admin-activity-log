@@ -42,4 +42,9 @@ class OrigDataModel extends DataObject
     {
         return $key === null ? $this->origData : ($this->origData[$key] ?? null);
     }
+
+    public function getIdFieldName(): string
+    {
+        return 'id';
+    }
 }

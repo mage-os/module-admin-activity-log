@@ -172,4 +172,37 @@ class SaveBeforeTest extends TestCase
             'string key, not stored yet (a new inventory source)' => ['warehouse_at', false, true],
         ];
     }
+
+    /**
+     * getOldData() also returns false for an existing entity whose model has no registered factory
+     */
+    #[DataProvider('loadedModelProvider')]
+    public function testDecidesByTheLoadedModelWhenThereIsNoStoredData(
+        string $entityId,
+        string $originalId,
+        bool $expectedNew
+    ): void {
+        $object = $this->createObject($entityId);
+        $object->setOrigData('id', $originalId);
+        $object->setOrigData('enabled', '1');
+        $this->processor->method('validate')->willReturn(true);
+        $this->activityRepository->method('getOldData')->willReturn(false);
+
+        $this->subject->execute($this->createObserverWithObject($object));
+
+        $this->assertSame($expectedNew, $object->getCheckIfIsNew());
+        $this->assertSame('1', $object->getOrigData('enabled'));
+    }
+
+    /**
+     * @return array<string, array{string, string, bool}>
+     */
+    public static function loadedModelProvider(): array
+    {
+        return [
+            'string key' => ['warehouse_de', 'warehouse_de', false],
+            'string key with leading digits' => ['123_wh', '123_wh', false],
+            'string key changed after loading' => ['warehouse_at', 'warehouse_de', true],
+        ];
+    }
 }
